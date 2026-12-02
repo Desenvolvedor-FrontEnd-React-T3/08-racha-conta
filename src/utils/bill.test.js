@@ -1,4 +1,4 @@
-import addTip from "./bill";
+import { addTip, formatCurrency } from "./bill";
 
 describe("Função addTip", () => {
   test("soma 10% de gorjeta em uma conta de 100 reais", () => {
@@ -7,5 +7,19 @@ describe("Função addTip", () => {
 
   test("soma 15% de gorjeta em uma conta de 80 reais", () => {
     expect(addTip(80, 15)).toBe(92);
+  });
+});
+
+describe("Função formatCurrency", () => {
+  test("Testa a função do formatCurrency no valor exato de R$ 10", () => {
+    expect(formatCurrency(10)).toBe("R$ 10,00");
+  });
+
+  test("Testa a função do formatCurrency no valor exato de R$ 9,50", () => {
+    expect(formatCurrency(9.5)).toBe("R$ 9,50");
+  });
+
+  test("Testa a função do formatCurrency no valor exato de R$ 1234,50", () => {
+    expect(formatCurrency(1234.5)).toBe("R$ 1234,50");
   });
 });
