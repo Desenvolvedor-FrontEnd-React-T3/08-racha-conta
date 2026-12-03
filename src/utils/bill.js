@@ -23,3 +23,21 @@ export function splitBill(total, people) {
 
   return result;
 }
+
+export function getSummary(total, people, percent) {
+  const totalWithTip = addTip(total, percent);
+
+  const individualBill = splitBill(totalWithTip, people);
+
+  // console.log({
+  //   total: totalWithTip,
+  //   share: individualBill,
+  // });
+
+  return {
+    total: totalWithTip,
+    share: individualBill,
+  };
+}
+
+// getSummary(2000, 4, 10);
